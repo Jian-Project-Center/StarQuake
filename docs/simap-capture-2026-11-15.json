@@ -1,0 +1,852 @@
+{
+  "capturedAt": "2026-11-15T03:46:53.295Z",
+  "note": "Browser capture of simap.bmkg.go.id; bare Python/curl often 403 (WAF).",
+  "sockets": {
+    "data": {
+      "readyState": 1,
+      "url": "wss://simap.bmkg.go.id/ws_data"
+    },
+    "pga": {
+      "readyState": 1,
+      "url": "wss://simap.bmkg.go.id/ws_pga"
+    }
+  },
+  "stats": {
+    "captureWindowMs": 20061,
+    "dataMessages": 0,
+    "featureCount": {
+      "last": 2,
+      "max": 5,
+      "min": 2
+    },
+    "pgaIntervalMs": {
+      "avg": 5007,
+      "max": 5012,
+      "min": 4998,
+      "n": 3
+    },
+    "pgaMessages": 4
+  },
+  "endpoints": {
+    "pages": [
+      "/",
+      "/detail/{history_id}",
+      "/detail-shakemap/{pgn_id}"
+    ],
+    "rest": [
+      "GET /history",
+      "GET /history/{id}",
+      "GET /static/json/accelerograph.geojson",
+      "GET /static/json/intensitymeter.geojson",
+      "POST /feedback"
+    ],
+    "ws": [
+      "wss://simap.bmkg.go.id/ws_pga",
+      "wss://simap.bmkg.go.id/ws_data"
+    ],
+    "wsDataTypes": [
+      "reload",
+      "new",
+      "pgn",
+      "pgn-test",
+      "eew",
+      "eew-test",
+      "feed"
+    ]
+  },
+  "http": {
+    "historyCount": 38,
+    "historyRecent": [
+      {
+        "area": "Northern Sumatra, Indonesia",
+        "dTime": "2026-11-15T02:54:07.000",
+        "datapga_n": 1,
+        "depth": 5,
+        "eew_id": null,
+        "epicLat": 4.115229,
+        "epicLon": 97.42968,
+        "history_id": 36848,
+        "mag": 3,
+        "ot": "2026-11-15T02:51:06.023637",
+        "pgn_id": "bmg2026wjfq"
+      },
+      {
+        "area": "Flores Region, Indonesia",
+        "dTime": "2026-11-14T21:27:06.000",
+        "datapga_n": 17,
+        "depth": 6,
+        "eew_id": null,
+        "epicLat": -8.143255,
+        "epicLon": 120.486771,
+        "history_id": 36840,
+        "mag": 4.3,
+        "ot": "2026-11-14T21:24:20.620689",
+        "pgn_id": "bmg2026wiuv"
+      },
+      {
+        "area": "Mindanao, Philippines",
+        "dTime": "2026-11-14T16:59:36.000",
+        "datapga_n": 2,
+        "depth": 18,
+        "eew_id": null,
+        "epicLat": 5.698377,
+        "epicLon": 126.68042,
+        "history_id": 36833,
+        "mag": 4.6,
+        "ot": "2026-11-14T16:56:38.251760",
+        "pgn_id": "bmg2026wima"
+      },
+      {
+        "area": "Sulawesi, Indonesia",
+        "dTime": "2026-11-14T12:15:04.000",
+        "datapga_n": 7,
+        "depth": 4,
+        "eew_id": null,
+        "epicLat": -1.316778,
+        "epicLon": 120.574875,
+        "history_id": 36828,
+        "mag": 3.3,
+        "ot": "2026-11-14T12:13:13.673379",
+        "pgn_id": "bmg2026wicr"
+      },
+      {
+        "area": "Off West Coast of Northern Sumatra",
+        "dTime": "2026-11-14T03:03:36.000",
+        "datapga_n": 5,
+        "depth": 14,
+        "eew_id": null,
+        "epicLat": 3.19661,
+        "epicLon": 92.710747,
+        "history_id": 36822,
+        "mag": 5.4,
+        "ot": "2026-11-14T02:59:32.349355",
+        "pgn_id": "bmg2026whkk"
+      },
+      {
+        "area": "Sulawesi, Indonesia",
+        "dTime": "2026-11-13T23:10:29.000",
+        "datapga_n": 4,
+        "depth": 5,
+        "eew_id": null,
+        "epicLat": -2.060851,
+        "epicLon": 120.637077,
+        "history_id": 36818,
+        "mag": 3.6,
+        "ot": "2026-11-13T23:08:38.706605",
+        "pgn_id": "bmg2026whcu"
+      },
+      {
+        "area": "West Papua Region, Indonesia",
+        "dTime": "2026-11-13T17:42:38.000",
+        "datapga_n": 2,
+        "depth": 26,
+        "eew_id": null,
+        "epicLat": -4.010372,
+        "epicLon": 135.152756,
+        "history_id": 36812,
+        "mag": 3.6,
+        "ot": "2026-11-13T17:40:08.217818",
+        "pgn_id": "bmg2026wgry"
+      },
+      {
+        "area": "Flores Region, Indonesia",
+        "dTime": "2026-11-13T10:09:03.000",
+        "datapga_n": 3,
+        "depth": 23,
+        "eew_id": null,
+        "epicLat": -8.370473,
+        "epicLon": 119.465599,
+        "history_id": 36805,
+        "mag": 3.7,
+        "ot": "2026-11-13T10:07:16.286538",
+        "pgn_id": "bmg2026wgda"
+      },
+      {
+        "area": "West Papua, Indonesia",
+        "dTime": "2026-11-13T09:45:26.000",
+        "datapga_n": 1,
+        "depth": 11,
+        "eew_id": null,
+        "epicLat": -2.239762,
+        "epicLon": 138.516205,
+        "history_id": 36804,
+        "mag": 3.5,
+        "ot": "2026-11-13T09:43:07.310084",
+        "pgn_id": "bmg2026wgcf"
+      },
+      {
+        "area": "Flores Region, Indonesia",
+        "dTime": "2026-11-13T06:06:07.000",
+        "datapga_n": 12,
+        "depth": 8,
+        "eew_id": null,
+        "epicLat": -8.188588,
+        "epicLon": 120.965569,
+        "history_id": 36797,
+        "mag": 4.4,
+        "ot": "2026-11-13T06:04:00.387211",
+        "pgn_id": "bmg2026wfuz"
+      }
+    ],
+    "historySampleFull": {
+      "datapga": [
+        {
+          "distance_km": 17.6882474367,
+          "history_id": 36848,
+          "kab": "1113",
+          "kode": "PGASI",
+          "lat": 4.10844,
+          "lon": 97.58884,
+          "mmi": 2,
+          "pga": 0.785160689,
+          "pgd": 0,
+          "pgv": 0.020634942,
+          "timestamp": 1794711071.5400288,
+          "url": "PGASI_1794711071.5400288"
+        }
+      ],
+      "eew_id": null,
+      "history_id": 36848,
+      "ot": "2026-11-15T02:51:06.023637",
+      "pgn": {
+        "area": "Northern Sumatra, Indonesia",
+        "dTime": "2026-11-15T02:54:07.000",
+        "depth": 5,
+        "epicLat": 4.115229,
+        "epicLon": 97.42968,
+        "eventPgn_id": "bmg2026wjfq",
+        "id": 36440,
+        "mag": 3,
+        "ot": "2026-11-15T02:51:06.023"
+      },
+      "pgn_id": "bmg2026wjfq"
+    },
+    "detail": {
+      "datapga_n": 15,
+      "datapga_top": [
+        {
+          "history_id": 36848,
+          "kab": "1113",
+          "kode": "PGASI",
+          "lat": 4.10844,
+          "lon": 97.58884,
+          "mmi": 2,
+          "nama": "PGASI",
+          "pga": 0.785160689,
+          "pgd": 0,
+          "pgv": 0.020634942,
+          "timestamp": 1794711071.5400288,
+          "url": "PGASI_1794711071.5400288"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1271",
+          "kode": "MEBA",
+          "lat": 3.78813,
+          "lon": 98.71486,
+          "mmi": 1,
+          "nama": "Stasiun Meteorologi Klas II Maritim Belawan",
+          "pga": 0.1702356337,
+          "pgd": 0,
+          "pgv": 0.0052184145,
+          "timestamp": 1794711154.7199073,
+          "url": "MEBA_1794711154.7199073"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1114",
+          "kode": "SASM",
+          "lat": 4.8795,
+          "lon": 95.4825,
+          "mmi": 1,
+          "nama": "Sampoiniet",
+          "pga": 0.1221286497,
+          "pgd": 0,
+          "pgv": 0.004389699,
+          "timestamp": 1794711103.6385832,
+          "url": "SASM_1794711103.6385832"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1272",
+          "kode": "PUSN",
+          "lat": 2.95139,
+          "lon": 99.06306,
+          "mmi": 1,
+          "nama": "BPBD Kota Pematangsiantar",
+          "pga": 0.0636645916,
+          "pgd": 0,
+          "pgv": 0.0061493349,
+          "timestamp": 1794711141.946987,
+          "url": "PUSN_1794711141.946987"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1117",
+          "kode": "BMASI",
+          "lat": 4.90226,
+          "lon": 96.74465,
+          "mmi": 1,
+          "nama": "BMASI",
+          "pga": 0.0401179633,
+          "pgd": 0,
+          "pgv": 0.0011825694,
+          "timestamp": 1794711105.6800215,
+          "url": "BMASI_1794711105.6800215"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1115",
+          "kode": "BESM",
+          "lat": 4.15161,
+          "lon": 96.32534,
+          "mmi": 1,
+          "nama": "Beutong",
+          "pga": 0.0156652172,
+          "pgd": 0,
+          "pgv": 0.0004821475,
+          "timestamp": 1794711108.3755343,
+          "url": "BESM_1794711108.3755343"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1102",
+          "kode": "KCSI",
+          "lat": 3.522,
+          "lon": 97.7715,
+          "mmi": 1,
+          "nama": "Kutacane",
+          "pga": 0.0079991119,
+          "pgd": 0,
+          "pgv": 0.0002179878,
+          "timestamp": 1794711091.5497441,
+          "url": "KCSI_1794711091.5497441"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1211",
+          "kode": "LDSI",
+          "lat": 2.886,
+          "lon": 98.157,
+          "mmi": 1,
+          "nama": "LauRambong",
+          "pga": 0.0018865163,
+          "pgd": 0,
+          "pgv": 0.0001065667,
+          "timestamp": 1794711116.3484366,
+          "url": "LDSI_1794711116.3484366"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1104",
+          "kode": "SISM",
+          "lat": 4.6082,
+          "lon": 96.7288,
+          "mmi": 1,
+          "nama": "Silih Nara",
+          "pga": 0.0441090129,
+          "pgd": 0,
+          "pgv": 0.0012962261,
+          "timestamp": 1794711102.1058693,
+          "url": "SISM_1794711102.1058693"
+        },
+        {
+          "history_id": 36848,
+          "kab": "1207",
+          "kode": "KNSN",
+          "lat": 3.5953,
+          "lon": 98.8618,
+          "mmi": 1,
+          "nama": "Stasiun Meteorologi Klas I Kualanamu",
+          "pga": 0.0131607744,
+          "pgd": 0,
+          "pgv": 0.0003197152,
+          "timestamp": 1794711127.580005,
+          "url": "KNSN_1794711127.580005"
+        }
+      ],
+      "meta": {
+        "eew": null,
+        "eew_id": null,
+        "history_id": "36848",
+        "ot": "2026-11-15T02:51:06.023637",
+        "pgn": {
+          "area": "Northern Sumatra, Indonesia",
+          "dTime": "2026-11-15T02:54:07.000",
+          "depth": 5,
+          "epicLat": 4.115229,
+          "epicLon": 97.42968,
+          "eventPgn_id": "bmg2026wjfq",
+          "id": 36440,
+          "mag": 3,
+          "ot": "2026-11-15T02:51:06.023"
+        },
+        "pgn_id": "bmg2026wjfq"
+      },
+      "status": 200
+    },
+    "sensors": {
+      "accelerograph": 787,
+      "intensitymeter": 399,
+      "accelSample": {
+        "geometry": {
+          "coordinates": [
+            124.723,
+            -8.2734
+          ],
+          "type": "Point"
+        },
+        "properties": {
+          "Kode": "AAFM",
+          "Kota": "Alor",
+          "Last_data": "2026-02-09T04:00:16",
+          "Nama": "Alor Selatan",
+          "Provinsi": "Nusa Tenggara Timur",
+          "Status": "ON",
+          "Tipe": "Accelerograph Colocated",
+          "UPT": "Stasiun Geofisika Kelas III Alor"
+        },
+        "type": "Feature"
+      },
+      "intenSample": {
+        "geometry": {
+          "coordinates": [
+            107.633889,
+            -6.916389
+          ],
+          "type": "Point"
+        },
+        "properties": {
+          "Kode": "NBD01",
+          "Kota": "Bandung",
+          "Last_data": "2026-02-09T05:29:57",
+          "Nama": "Dinas Kebakaran & PB Kota Bandung",
+          "Provinsi": "Jawa Barat",
+          "Status": "ON",
+          "Tipe": "Intensitymeter REIS",
+          "UPT": "Stasiun Geofisika Kelas I Bandung"
+        },
+        "type": "Feature"
+      }
+    }
+  },
+  "pgaSamples": [
+    {
+      "featureCount": 5,
+      "fullPreview": {
+        "features": [
+          {
+            "geometry": {
+              "coordinates": [
+                106.84083,
+                -6.24861
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "NJS06",
+              "mmi": 1,
+              "pga": 0.018292045226378943,
+              "pgd": 0.003894351894953096,
+              "pgv": 0.004408368271087841,
+              "ptime": 1794714345.21,
+              "url": "NJS06_1794714345.21"
+            },
+            "type": "Feature"
+          },
+          {
+            "geometry": {
+              "coordinates": [
+                111.45,
+                -6.97
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "BCJN",
+              "mmi": 2,
+              "pga": 0.9320608700022978,
+              "pgd": 0.006320514745106492,
+              "pgv": 0.0166858502455985,
+              "ptime": 1794714360.31,
+              "url": "BCJN_1794714360.31"
+            },
+            "type": "Feature"
+          }
+        ],
+        "type": "FeatureCollection"
+      },
+      "json": true,
+      "sampleFeatures": [
+        {
+          "coordinates": [
+            106.84083,
+            -6.24861
+          ],
+          "kode": "NJS06",
+          "mmi": 1,
+          "pga": 0.018292045226378943,
+          "pgd": 0.003894351894953096,
+          "pgv": 0.004408368271087841,
+          "ptime": 1794714345.21,
+          "url": "NJS06_1794714345.21"
+        },
+        {
+          "coordinates": [
+            111.45,
+            -6.97
+          ],
+          "kode": "BCJN",
+          "mmi": 2,
+          "pga": 0.9320608700022978,
+          "pgd": 0.006320514745106492,
+          "pgv": 0.0166858502455985,
+          "ptime": 1794714360.31,
+          "url": "BCJN_1794714360.31"
+        },
+        {
+          "coordinates": [
+            109.12104,
+            -6.86843
+          ],
+          "kode": "TJTI",
+          "mmi": 1,
+          "pga": 0.1950836953021877,
+          "pgd": 0.0004668133462200179,
+          "pgv": 0.005343537007527783,
+          "ptime": 1794714368.34,
+          "url": "TJTI_1794714368.34"
+        },
+        {
+          "coordinates": [
+            98.71486,
+            3.78813
+          ],
+          "kode": "MEBA",
+          "mmi": 1,
+          "pga": 0.21430958766563266,
+          "pgd": 0.0012978450778663494,
+          "pgv": 0.0074755598032837,
+          "ptime": 1794714370.5,
+          "url": "MEBA_1794714370.5"
+        },
+        {
+          "coordinates": [
+            106.7643,
+            -6.8503
+          ],
+          "kode": "NSK01",
+          "mmi": 2,
+          "pga": 2.5386495316240594,
+          "pgd": 0.08236698181061898,
+          "pgv": 0.21469680469416996,
+          "ptime": 1794714392.379,
+          "url": "NSK01_1794714392.379"
+        }
+      ],
+      "size": 1396,
+      "t": 1794714396614,
+      "type": "FeatureCollection"
+    },
+    {
+      "featureCount": 5,
+      "fullPreview": {
+        "features": [
+          {
+            "geometry": {
+              "coordinates": [
+                106.84083,
+                -6.24861
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "NJS06",
+              "mmi": 1,
+              "pga": 0.018292045226378943,
+              "pgd": 0.003894351894953096,
+              "pgv": 0.004408368271087841,
+              "ptime": 1794714345.21,
+              "url": "NJS06_1794714345.21"
+            },
+            "type": "Feature"
+          },
+          {
+            "geometry": {
+              "coordinates": [
+                111.45,
+                -6.97
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "BCJN",
+              "mmi": 2,
+              "pga": 0.8586299522250307,
+              "pgd": 0.0059178504301852265,
+              "pgv": 0.015873530796984826,
+              "ptime": 1794714360.31,
+              "url": "BCJN_1794714360.31"
+            },
+            "type": "Feature"
+          }
+        ],
+        "type": "FeatureCollection"
+      },
+      "json": true,
+      "sampleFeatures": [
+        {
+          "coordinates": [
+            106.84083,
+            -6.24861
+          ],
+          "kode": "NJS06",
+          "mmi": 1,
+          "pga": 0.018292045226378943,
+          "pgd": 0.003894351894953096,
+          "pgv": 0.004408368271087841,
+          "ptime": 1794714345.21,
+          "url": "NJS06_1794714345.21"
+        },
+        {
+          "coordinates": [
+            111.45,
+            -6.97
+          ],
+          "kode": "BCJN",
+          "mmi": 2,
+          "pga": 0.8586299522250307,
+          "pgd": 0.0059178504301852265,
+          "pgv": 0.015873530796984826,
+          "ptime": 1794714360.31,
+          "url": "BCJN_1794714360.31"
+        },
+        {
+          "coordinates": [
+            98.71486,
+            3.78813
+          ],
+          "kode": "MEBA",
+          "mmi": 1,
+          "pga": 0.19097336413813573,
+          "pgd": 0.0017778180334258639,
+          "pgv": 0.007637385439958743,
+          "ptime": 1794714370.5,
+          "url": "MEBA_1794714370.5"
+        },
+        {
+          "coordinates": [
+            106.7643,
+            -6.8503
+          ],
+          "kode": "NSK01",
+          "mmi": 2,
+          "pga": 1.7503304748952633,
+          "pgd": 0.11019195841370008,
+          "pgv": 0.2145039193278975,
+          "ptime": 1794714392.379,
+          "url": "NSK01_1794714392.379"
+        },
+        {
+          "coordinates": [
+            110.43409,
+            -5.86856
+          ],
+          "kode": "KRMJI",
+          "mmi": 2,
+          "pga": 1.7257805739033492,
+          "pgd": 0.008005845916177064,
+          "pgv": 0.007929745584207658,
+          "ptime": 1794714387.57,
+          "url": "KRMJI_1794714387.57"
+        }
+      ],
+      "size": 1401,
+      "t": 1794714401612,
+      "type": "FeatureCollection"
+    },
+    {
+      "featureCount": 4,
+      "fullPreview": {
+        "features": [
+          {
+            "geometry": {
+              "coordinates": [
+                106.84083,
+                -6.24861
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "NJS06",
+              "mmi": 1,
+              "pga": 0.018292045226378943,
+              "pgd": 0.003894351894953096,
+              "pgv": 0.004408368271087841,
+              "ptime": 1794714345.21,
+              "url": "NJS06_1794714345.21"
+            },
+            "type": "Feature"
+          },
+          {
+            "geometry": {
+              "coordinates": [
+                111.45,
+                -6.97
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "BCJN",
+              "mmi": 2,
+              "pga": 2.2301130706188728,
+              "pgd": 0.0038137764001796586,
+              "pgv": 0.031173381503487595,
+              "ptime": 1794714360.31,
+              "url": "BCJN_1794714360.31"
+            },
+            "type": "Feature"
+          }
+        ],
+        "type": "FeatureCollection"
+      },
+      "json": true,
+      "sampleFeatures": [
+        {
+          "coordinates": [
+            106.84083,
+            -6.24861
+          ],
+          "kode": "NJS06",
+          "mmi": 1,
+          "pga": 0.018292045226378943,
+          "pgd": 0.003894351894953096,
+          "pgv": 0.004408368271087841,
+          "ptime": 1794714345.21,
+          "url": "NJS06_1794714345.21"
+        },
+        {
+          "coordinates": [
+            111.45,
+            -6.97
+          ],
+          "kode": "BCJN",
+          "mmi": 2,
+          "pga": 2.2301130706188728,
+          "pgd": 0.0038137764001796586,
+          "pgv": 0.031173381503487595,
+          "ptime": 1794714360.31,
+          "url": "BCJN_1794714360.31"
+        },
+        {
+          "coordinates": [
+            106.7643,
+            -6.8503
+          ],
+          "kode": "NSK01",
+          "mmi": 2,
+          "pga": 1.4592350282682114,
+          "pgd": 0.058086916547564836,
+          "pgv": 0.12290437110413441,
+          "ptime": 1794714392.379,
+          "url": "NSK01_1794714392.379"
+        },
+        {
+          "coordinates": [
+            110.43409,
+            -5.86856
+          ],
+          "kode": "KRMJI",
+          "mmi": 2,
+          "pga": 1.7268137398707422,
+          "pgd": 0.0037832084847862547,
+          "pgv": 0.004760727144166952,
+          "ptime": 1794714387.57,
+          "url": "KRMJI_1794714387.57"
+        }
+      ],
+      "size": 1134,
+      "t": 1794714406622,
+      "type": "FeatureCollection"
+    },
+    {
+      "featureCount": 2,
+      "full": {
+        "features": [
+          {
+            "geometry": {
+              "coordinates": [
+                106.84083,
+                -6.24861
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "NJS06",
+              "mmi": 1,
+              "pga": 0.018292045226378943,
+              "pgd": 0.003894351894953096,
+              "pgv": 0.004408368271087841,
+              "ptime": 1794714345.21,
+              "url": "NJS06_1794714345.21"
+            },
+            "type": "Feature"
+          },
+          {
+            "geometry": {
+              "coordinates": [
+                110.43409,
+                -5.86856
+              ],
+              "type": "Point"
+            },
+            "properties": {
+              "kode": "KRMJI",
+              "mmi": 2,
+              "pga": 0.9210849944560076,
+              "pgd": 0.0018877090051458354,
+              "pgv": 0.004155092257896087,
+              "ptime": 1794714387.57,
+              "url": "KRMJI_1794714387.57"
+            },
+            "type": "Feature"
+          }
+        ],
+        "type": "FeatureCollection"
+      },
+      "json": true,
+      "sampleFeatures": [
+        {
+          "coordinates": [
+            106.84083,
+            -6.24861
+          ],
+          "kode": "NJS06",
+          "mmi": 1,
+          "pga": 0.018292045226378943,
+          "pgd": 0.003894351894953096,
+          "pgv": 0.004408368271087841,
+          "ptime": 1794714345.21,
+          "url": "NJS06_1794714345.21"
+        },
+        {
+          "coordinates": [
+            110.43409,
+            -5.86856
+          ],
+          "kode": "KRMJI",
+          "mmi": 2,
+          "pga": 0.9210849944560076,
+          "pgd": 0.0018877090051458354,
+          "pgv": 0.004155092257896087,
+          "ptime": 1794714387.57,
+          "url": "KRMJI_1794714387.57"
+        }
+      ],
+      "size": 594,
+      "t": 1794714411634,
+      "type": "FeatureCollection"
+    }
+  ],
+  "dataSamples": []
+}

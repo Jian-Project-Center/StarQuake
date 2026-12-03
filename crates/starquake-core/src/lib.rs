@@ -789,7 +789,7 @@ pub struct CencIntStation {
     pub pgv: Option<f64>,
 }
 
-/// CENC 烈度速报事件（NowQuake）。
+/// CENC 烈度速报事件（NowQuake V2）。
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CencIntEvent {
     pub eq_id: String,
@@ -814,6 +814,9 @@ pub struct CencIntEvent {
     /// 发震毫秒（UTC+8 墙钟解析）
     #[serde(default)]
     pub happen_ms: i64,
+    /// V2 事件内报数（只增不减）；0 表示未知
+    #[serde(default)]
+    pub report_number: u32,
 }
 
 impl CencIntEvent {
@@ -1673,14 +1676,31 @@ impl AppSnapshot {
         before != self.weather.len()
     }
 
-    /// 插入/更新烈度速报（按 eq_id）；有 stations 的覆盖无 stations 的；新→旧，上限 50。
+    /// 插入/更新烈度速报（按 eq_id）。
+    /// V2 每报为完整快照：报数更大则整表替换；报数相同则有测站优先；新报无测站且旧有测站时保留测站。
     pub fn upsert_cenc_int(&mut self, event: CencIntEvent) {
         if let Some(i) = self.cenc_int.iter().position(|e| e.eq_id == event.eq_id) {
             let old = &self.cenc_int[i];
-            // 新包无测站且旧包有测站：保留测站，只刷新摘要字段
+            if event.report_number > 0
+                && old.report_number > 0
+                && event.report_number < old.report_number
+            {
+                return;
+            }
+            if event.report_number > 0
+                && old.report_number > 0
+                && event.report_number == old.report_number
+                && event.stations.is_empty()
+                && !old.stations.is_empty()
+            {
+                return;
+            }
             if event.stations.is_empty() && !old.stations.is_empty() {
                 let mut merged = event;
                 merged.stations = old.stations.clone();
+                if merged.report_number == 0 {
+                    merged.report_number = old.report_number;
+                }
                 self.cenc_int[i] = merged;
             } else {
                 self.cenc_int[i] = event;

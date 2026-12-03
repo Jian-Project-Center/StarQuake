@@ -1,4 +1,4 @@
-//! CENC 烈度速报：NowQuake 冷启动 GET `/list` + WebSocket（禁止持续轮询 GET）。
+//! CENC 烈度速报：NowQuake V2 冷启动 GET `/v2/events` + WebSocket（禁止持续轮询 GET）。
 
 use starquake_config::CencIntSourceConfig;
 use starquake_core::{CencIntEvent, CencIntStation, HealthStatus};
@@ -22,17 +22,12 @@ pub fn spawn(tx: NetTx, cfg: CencIntSourceConfig) -> Vec<JoinHandle<()>> {
         http = %http_base,
         ws = %redact_url(&ws_url),
         page_size,
-        "cenc_int: spawn NowQuake"
+        "cenc_int: spawn NowQuake V2"
     );
 
     vec![tokio::spawn(async move {
-        // 冷启动：仅一次 GET /list
         let client = match reqwest::Client::builder()
-            .user_agent(concat!(
-                "StarQuake/",
-                env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/Jian11323/StarQuake)"
-            ))
+            .user_agent(starquake_util::USER_AGENT)
             .timeout(Duration::from_secs(30))
             .build()
         {
@@ -45,22 +40,21 @@ pub fn spawn(tx: NetTx, cfg: CencIntSourceConfig) -> Vec<JoinHandle<()>> {
         };
 
         emit_health(&tx, "cenc_int", HealthStatus::Fluctuating);
-        let list_url = format!("{http_base}/list?pageNo=0&pageSize={page_size}");
+        let list_url = format!("{http_base}/v2/events?offset=0&limit={page_size}");
         match client.get(&list_url).send().await {
             Ok(resp) if resp.status().is_success() => match resp.bytes().await {
-                Ok(body) => match parse_list(&body) {
+                Ok(body) => match parse_event_list(&body) {
                     Ok(list) => {
                         if !list.is_empty() {
                             let _ = tx.send(NetEvent::CencIntList(list.clone()));
-                            // 对齐 eewcn：list 往往无 stations，再拉最新一条 /event/{id}
                             if let Some(id) = list.first().map(|e| e.eq_id.clone()) {
-                                let event_url = format!("{http_base}/event/{id}");
+                                let event_url = format!("{http_base}/v2/events/{id}");
                                 match client.get(&event_url).send().await {
                                     Ok(er) if er.status().is_success() => {
                                         match er.bytes().await {
                                             Ok(eb) => match serde_json::from_slice::<Value>(&eb)
                                                 .ok()
-                                                .and_then(|v| parse_event(&v))
+                                                .and_then(|v| parse_v2_report(&v))
                                             {
                                                 Some(ev) => {
                                                     let _ = tx.send(NetEvent::CencInt(ev));
@@ -71,6 +65,9 @@ pub fn spawn(tx: NetTx, cfg: CencIntSourceConfig) -> Vec<JoinHandle<()>> {
                                             },
                                             Err(e) => warn!("cenc_int event body: {e}"),
                                         }
+                                    }
+                                    Ok(er) if er.status().as_u16() == 410 || er.status().as_u16() == 404 => {
+                                        warn!(status = %er.status(), id = %id, "cenc_int event missing/revoked");
                                     }
                                     Ok(er) => {
                                         warn!(status = %er.status(), id = %id, "cenc_int event http");
@@ -101,16 +98,18 @@ pub fn spawn(tx: NetTx, cfg: CencIntSourceConfig) -> Vec<JoinHandle<()>> {
             }
         }
 
-        // WebSocket：heartbeat + data（含 stations）
         run_ws_loop(
             tx,
             WsLoopOpts {
                 source: "cenc_int",
                 url: ws_url,
                 resolve_url: None,
-                on_open_texts: Vec::new(),
-                periodic_texts: Vec::new(),
-                periodic_secs: 0,
+                on_open_texts: vec![
+                    r#"{"type":"ping"}"#.into(),
+                    r#"{"type":"query_latest","limit":1}"#.into(),
+                ],
+                periodic_texts: vec![r#"{"type":"ping"}"#.into()],
+                periodic_secs: 45,
                 backoff_max_secs: 60,
                 // 服务端约 60s 心跳
                 stale_secs: 150,
@@ -125,46 +124,58 @@ pub fn ingest_cenc_int_frame(tx: &NetTx, text: &str) {
     let Ok(v) = serde_json::from_str::<Value>(text) else {
         return;
     };
-    let typ = v
-        .get("type")
+    let schema_type = v
+        .get("schema")
+        .and_then(|s| s.get("type"))
         .and_then(|x| x.as_str())
-        .unwrap_or("")
-        .to_ascii_lowercase();
-    if typ == "heartbeat" || typ == "pong" {
-        return;
-    }
-    // WsData: type=data + EventDetail 字段同级
-    let data = if typ == "data" || v.get("eq_id").is_some() {
-        &v
-    } else {
-        return;
-    };
-    if let Some(ev) = parse_event(data) {
-        let _ = tx.send(NetEvent::CencInt(ev));
+        .unwrap_or("");
+
+    match schema_type {
+        "cenc-intensity-stream" => {
+            // heartbeat / pong
+        }
+        "cenc-intensity-report" => {
+            if let Some(ev) = parse_v2_report(&v) {
+                let _ = tx.send(NetEvent::CencInt(ev));
+            }
+        }
+        "cenc-intensity-report-collection" => {
+            if let Some(arr) = v.get("data").and_then(|x| x.as_array()) {
+                for item in arr {
+                    if let Some(ev) = parse_v2_report(item) {
+                        let _ = tx.send(NetEvent::CencInt(ev));
+                    }
+                }
+            }
+        }
+        _ => {
+            // StreamError 或未知帧：忽略
+        }
     }
 }
 
-fn parse_list(body: &[u8]) -> Result<Vec<CencIntEvent>, String> {
+fn parse_event_list(body: &[u8]) -> Result<Vec<CencIntEvent>, String> {
     let v: Value = serde_json::from_slice(body).map_err(|e| e.to_string())?;
     let arr = v
-        .as_array()
-        .ok_or_else(|| "list not array".to_string())?;
+        .get("data")
+        .and_then(|x| x.as_array())
+        .ok_or_else(|| "list data not array".to_string())?;
     let mut out = Vec::with_capacity(arr.len());
     for item in arr {
-        if let Some(e) = parse_event(item) {
+        if let Some(e) = parse_v2_summary(item) {
             out.push(e);
         }
     }
     Ok(out)
 }
 
-fn parse_event(v: &Value) -> Option<CencIntEvent> {
-    let eq_id = v.get("eq_id")?.as_str()?.trim().to_string();
+fn parse_v2_summary(v: &Value) -> Option<CencIntEvent> {
+    let eq_id = v.get("eventId")?.as_str()?.trim().to_string();
     if eq_id.is_empty() {
         return None;
     }
     let happen_time = v
-        .get("happen_time")
+        .get("originTime")
         .and_then(|x| x.as_str())
         .unwrap_or("")
         .trim()
@@ -172,46 +183,131 @@ fn parse_event(v: &Value) -> Option<CencIntEvent> {
     let happen_ms = parse_time_str(&happen_time).unwrap_or(0);
     let lat = opt_f64_req(v, "latitude")?;
     let lon = opt_f64_req(v, "longitude")?;
-    let magnitude = opt_f64_req(v, "magnitude").unwrap_or(0.0);
-    let stations = v
-        .get("stations")
-        .and_then(|x| x.as_array())
-        .map(|arr| {
-            arr.iter()
-                .filter_map(parse_station)
-                .collect::<Vec<_>>()
-        })
-        .unwrap_or_default();
     Some(CencIntEvent {
         eq_id,
         happen_time,
         update_time: v
-            .get("update_time")
+            .get("updatedAt")
             .and_then(|x| x.as_str())
             .unwrap_or("")
             .trim()
             .to_string(),
         hypocenter: v
-            .get("hypocenter")
+            .get("epicenter")
             .and_then(|x| x.as_str())
             .unwrap_or("")
             .trim()
             .to_string(),
-        magnitude,
+        magnitude: opt_f64(v, "magnitude").unwrap_or(0.0),
         depth_km: opt_f64(v, "depth"),
         latitude: lat,
         longitude: lon,
-        max_intensity: opt_f64(v, "maxintensity").or_else(|| opt_f64(v, "maxIntensity")),
-        max_forecast_intensity: opt_f64(v, "maxforecastintensity")
-            .or_else(|| opt_f64(v, "maxForecastIntensity")),
-        info: v
-            .get("info")
-            .and_then(|x| x.as_str())
-            .unwrap_or("")
-            .trim()
-            .to_string(),
+        max_intensity: opt_f64(v, "maximumIntensity"),
+        max_forecast_intensity: opt_f64(v, "maximumForecastIntensity"),
+        info: String::new(),
+        stations: Vec::new(),
+        happen_ms,
+        report_number: v
+            .get("reportNumber")
+            .and_then(|x| x.as_u64())
+            .unwrap_or(0) as u32,
+    })
+}
+
+fn parse_v2_report(v: &Value) -> Option<CencIntEvent> {
+    let schema_type = v
+        .get("schema")
+        .and_then(|s| s.get("type"))
+        .and_then(|x| x.as_str())
+        .unwrap_or("");
+    if !schema_type.is_empty() && schema_type != "cenc-intensity-report" {
+        return None;
+    }
+
+    let meta = v.get("metadata");
+    let identity = meta.and_then(|m| m.get("identity"));
+    let timestamps = meta.and_then(|m| m.get("timestamps"));
+    let data = v.get("data")?;
+    let event = data.get("event")?;
+    let report = data.get("report");
+    let details = data.get("details");
+    let epicenter = event.get("epicenter");
+
+    let eq_id = identity
+        .and_then(|i| i.get("eventId"))
+        .or_else(|| event.get("eventId"))
+        .and_then(|x| x.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_string();
+    if eq_id.is_empty() {
+        return None;
+    }
+
+    let happen_time = event
+        .get("originTime")
+        .and_then(|x| x.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_string();
+    let happen_ms = parse_time_str(&happen_time).unwrap_or(0);
+
+    let lat = epicenter
+        .and_then(|e| opt_f64_req(e, "latitude"))
+        .or_else(|| opt_f64_req(event, "latitude"))?;
+    let lon = epicenter
+        .and_then(|e| opt_f64_req(e, "longitude"))
+        .or_else(|| opt_f64_req(event, "longitude"))?;
+
+    let hypocenter = epicenter
+        .and_then(|e| e.get("name"))
+        .and_then(|x| x.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_string();
+
+    let update_time = timestamps
+        .and_then(|t| t.get("updatedAt"))
+        .or_else(|| report.and_then(|r| r.get("internalUpdateTime")))
+        .and_then(|x| x.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_string();
+
+    let report_number = identity
+        .and_then(|i| i.get("reportNumber"))
+        .or_else(|| report.and_then(|r| r.get("reportNumber")))
+        .and_then(|x| x.as_u64())
+        .unwrap_or(0) as u32;
+
+    let stations = data
+        .get("stations")
+        .and_then(|x| x.as_array())
+        .map(|arr| arr.iter().filter_map(parse_station).collect::<Vec<_>>())
+        .unwrap_or_default();
+
+    let info = details
+        .and_then(|d| d.get("info"))
+        .and_then(|x| x.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_string();
+
+    Some(CencIntEvent {
+        eq_id,
+        happen_time,
+        update_time,
+        hypocenter,
+        magnitude: opt_f64(event, "magnitude").unwrap_or(0.0),
+        depth_km: opt_f64(event, "depth"),
+        latitude: lat,
+        longitude: lon,
+        max_intensity: details.and_then(|d| opt_f64(d, "maximumIntensity")),
+        max_forecast_intensity: details.and_then(|d| opt_f64(d, "maximumForecastIntensity")),
+        info,
         stations,
         happen_ms,
+        report_number,
     })
 }
 
@@ -219,8 +315,8 @@ fn parse_station(v: &Value) -> Option<CencIntStation> {
     let lat = opt_f64_req(v, "latitude")?;
     let lon = opt_f64_req(v, "longitude")?;
     let name = v
-        .get("name")
-        .or_else(|| v.get("stationid"))
+        .get("stationid")
+        .or_else(|| v.get("name"))
         .or_else(|| v.get("id"))
         .and_then(|x| x.as_str())
         .unwrap_or("")
@@ -237,7 +333,6 @@ fn parse_station(v: &Value) -> Option<CencIntStation> {
         .unwrap_or("")
         .trim()
         .to_string();
-    // 计测烈度字段为 JSON `int`
     let intensity = opt_f64(v, "int").or_else(|| opt_f64(v, "intensity"));
     Some(CencIntStation {
         name,
@@ -253,6 +348,9 @@ fn parse_station(v: &Value) -> Option<CencIntStation> {
 
 fn opt_f64(v: &Value, key: &str) -> Option<f64> {
     let x = v.get(key)?;
+    if x.is_null() {
+        return None;
+    }
     let n = if let Some(f) = x.as_f64() {
         f
     } else {

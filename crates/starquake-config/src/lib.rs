@@ -1078,7 +1078,7 @@ fn default_cenc_int_http() -> String {
     "https://api-cencint-public.nowquake.cn".into()
 }
 fn default_cenc_int_ws() -> String {
-    "wss://api-cencint-public.nowquake.cn/websocket".into()
+    "wss://api-cencint-public.nowquake.cn/v2/websocket".into()
 }
 fn default_cenc_int_page_size() -> u32 {
     20
@@ -1292,6 +1292,7 @@ impl AppConfig {
         cfg.migrate_removed_station_sources();
         cfg.migrate_removed_sidebar_tab();
         cfg.migrate_legacy_client_id();
+        cfg.migrate_cenc_int_v2_urls();
         cfg.restore_refresh_token_if_missing();
         cfg
     }
@@ -1300,6 +1301,19 @@ impl AppConfig {
     fn migrate_legacy_client_id(&mut self) {
         if self.sources.pancakes.client_id.trim().eq_ignore_ascii_case("eewview") {
             self.sources.pancakes.client_id = default_pancakes_client();
+        }
+    }
+
+    /// NowQuake CENC 烈度速报：旧 V1 WebSocket `/websocket` → V2 `/v2/websocket`。
+    fn migrate_cenc_int_v2_urls(&mut self) {
+        let ws = self.sources.cenc_int.ws_url.trim();
+        let legacy = [
+            "wss://api-cencint-public.nowquake.cn/websocket",
+            "ws://api-cencint-public.nowquake.cn/websocket",
+            "wss://api-cencint-public.nowquake.cn/websocket/",
+        ];
+        if legacy.iter().any(|u| ws.eq_ignore_ascii_case(u)) {
+            self.sources.cenc_int.ws_url = default_cenc_int_ws();
         }
     }
 
@@ -1342,6 +1356,7 @@ impl AppConfig {
         sanitized.migrate_removed_station_sources();
         sanitized.migrate_removed_sidebar_tab();
         sanitized.migrate_legacy_client_id();
+        sanitized.migrate_cenc_int_v2_urls();
         sanitized.sources.jian.access_token = None;
         // 禁止用 None 覆盖磁盘上已有的 rt_
         if sanitized.sources.jian.refresh_token.as_ref().map(|s| s.trim().is_empty()).unwrap_or(true)

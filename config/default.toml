@@ -265,7 +265,7 @@ ws_url = "wss://api.sismotide.top/weather"
 [sources.cenc_int]
 enabled = true
 http_base = "https://api-cencint-public.nowquake.cn"
-ws_url = "wss://api-cencint-public.nowquake.cn/websocket"
+ws_url = "wss://api-cencint-public.nowquake.cn/v2/websocket"
 list_page_size = 20
 
 [update]

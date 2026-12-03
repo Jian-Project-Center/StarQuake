@@ -180,11 +180,7 @@ fn spawn_snet_original(
     tokio::spawn(async move {
         let client = reqwest::Client::builder()
             .timeout(std::time::Duration::from_secs(12))
-            .user_agent(concat!(
-                "StarQuake/",
-                env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/Jian11323/StarQuake)"
-            ))
+            .user_agent(starquake_util::USER_AGENT)
             .build()
             .unwrap_or_else(|_| reqwest::Client::new());
 

@@ -155,7 +155,7 @@ fn normalize_icon_type(raw: &str) -> Option<String> {
 fn fetch_alarm_png(icon_type: &str) -> Option<ColorImage> {
     let client = reqwest::blocking::Client::builder()
         .timeout(std::time::Duration::from_secs(10))
-        .user_agent("StarQuake/0.1")
+        .user_agent(starquake_util::USER_AGENT)
         .build()
         .ok()?;
     for base in [CMA_ALARM_BASE, NMC_ALARM_BASE] {

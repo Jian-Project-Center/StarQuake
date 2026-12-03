@@ -6,6 +6,8 @@ pub mod perf;
 
 pub use log_sanitize::{redact_secrets, redact_url};
 
+/// HTTP / WebSocket User-Agent（面板在线展示形如 `StarQuake/<version>`）。
+pub const USER_AGENT: &str = concat!("StarQuake/", env!("CARGO_PKG_VERSION"));
 
 /// 地球平均半径（km）
 pub const EARTH_RADIUS_KM: f64 = 6371.0;

@@ -3,6 +3,7 @@
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use starquake_config::AppConfig;
+use starquake_util::USER_AGENT;
 use std::collections::HashSet;
 use std::fs;
 use std::path::PathBuf;
@@ -11,12 +12,6 @@ use std::time::{Duration, Instant};
 pub const POLL_INTERVAL: Duration = Duration::from_secs(15);
 
 const FETCH_URL: &str = "https://api.sismotide.top/api/v1/notifications/updates";
-
-const UA: &str = concat!(
-    "StarQuake/",
-    env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/Jian11323/StarQuake)"
-);
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RemoteNotice {
@@ -209,7 +204,7 @@ pub fn fetch_notices() -> Result<Vec<RemoteNotice>> {
     let url = format!("{FETCH_URL}?client_version={ver}");
     let client = reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(10))
-        .user_agent(UA)
+        .user_agent(USER_AGENT)
         .build()
         .context("build http client")?;
     let resp = client.get(&url).send().context("get notifications")?;

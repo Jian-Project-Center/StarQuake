@@ -15,11 +15,7 @@ use std::sync::mpsc;
 use std::time::Duration;
 use tracing::{info, warn};
 
-const UA: &str = concat!(
-    "StarQuake/",
-    env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/Jian11323/StarQuake; +https://gitee.com/jian0786/starquake)"
-);
+use starquake_util::USER_AGENT;
 
 /// 清单地址优先级：Gitee → GitHub → 自建服务器（并行拉取；取最新版，同版本偏 Gitee）。
 const MANIFEST_URLS: &[&str] = &[
@@ -194,7 +190,7 @@ pub fn is_newer(remote: &str, local: &str) -> bool {
 
 fn http_client() -> Result<reqwest::blocking::Client> {
     Ok(reqwest::blocking::Client::builder()
-        .user_agent(UA)
+        .user_agent(USER_AGENT)
         .timeout(std::time::Duration::from_secs(20))
         .redirect(reqwest::redirect::Policy::limited(8))
         .build()?)
@@ -688,7 +684,7 @@ pub fn download_asset_with_progress(
     }
 
     let client = reqwest::blocking::Client::builder()
-        .user_agent(UA)
+        .user_agent(USER_AGENT)
         .connect_timeout(Duration::from_secs(30))
         .timeout(Duration::from_secs(600))
         .redirect(reqwest::redirect::Policy::limited(8))

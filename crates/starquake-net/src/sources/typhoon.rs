@@ -23,11 +23,7 @@ pub fn spawn(tx: NetTx, cfg: TyphoonSourceConfig) -> Vec<JoinHandle<()>> {
 
     vec![tokio::spawn(async move {
         let client = match reqwest::Client::builder()
-            .user_agent(concat!(
-                "StarQuake/",
-                env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/Jian11323/StarQuake)"
-            ))
+            .user_agent(starquake_util::USER_AGENT)
             .timeout(Duration::from_secs(45))
             .build()
         {

@@ -5,6 +5,7 @@
 //!   备服务器 → `auth.jianproject.cloud/api/access`
 
 use serde::Deserialize;
+use starquake_util::USER_AGENT;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::jian_endpoint::{self, BACKUP_HOST};
@@ -13,7 +14,6 @@ use crate::notice::{notice_from_server, parse_server_error};
 const REFRESH_URL: &str = "https://auth.sismotide.top/api/refresh";
 const BACKUP_ACCESS_URL: &str = "https://auth.jianproject.cloud/api/access";
 const PRIMARY_ACCESS_URL: &str = "https://auth.sismotide.top/api/access";
-const UA: &str = "StarQuake/0.1";
 
 fn access_url_for_active_api() -> &'static str {
     if jian_endpoint::active_host() == BACKUP_HOST {
@@ -141,7 +141,7 @@ fn parse_body(body: AuthBody) -> Result<TokenOk, String> {
 fn post_bearer(url: &str, token: &str) -> Result<TokenOk, String> {
     let client = reqwest::blocking::Client::builder()
         .timeout(std::time::Duration::from_secs(15))
-        .user_agent(UA)
+        .user_agent(USER_AGENT)
         .build()
         .map_err(|e| e.to_string())?;
     let resp = client

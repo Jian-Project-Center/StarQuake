@@ -1,13 +1,9 @@
 //! 公网 IP 归属定位：`GET https://api.sismotide.top/get/ip.json`（缺省查客户端 IP）。
 
 use serde::Deserialize;
+use starquake_util::USER_AGENT;
 
 const IP_URL: &str = "https://api.sismotide.top/get/ip.json";
-const UA: &str = concat!(
-    "StarQuake/",
-    env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/Jian11323/StarQuake)"
-);
 
 #[derive(Debug, Clone)]
 pub struct IpLocateOk {
@@ -32,7 +28,7 @@ struct IpBody {
 pub fn locate_by_public_ip() -> Result<IpLocateOk, String> {
     let client = reqwest::blocking::Client::builder()
         .timeout(std::time::Duration::from_secs(12))
-        .user_agent(UA)
+        .user_agent(USER_AGENT)
         .build()
         .map_err(|e| e.to_string())?;
     let url = crate::jian_endpoint::rewrite_api_url(IP_URL);

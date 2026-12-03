@@ -12,12 +12,7 @@ use tokio::time::sleep;
 use tracing::{info, warn};
 
 use crate::bus::{emit_health, NetEvent, NetTx};
-
-const UA: &str = concat!(
-    "StarQuake/",
-    env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/Jian11323/StarQuake)"
-);
+use starquake_util::USER_AGENT;
 
 pub fn spawn(tx: NetTx, cfg: MapWxSourceConfig) -> Vec<JoinHandle<()>> {
     let precip_h = normalize_precip_hours(cfg.precip_hours);
@@ -36,7 +31,7 @@ pub fn spawn(tx: NetTx, cfg: MapWxSourceConfig) -> Vec<JoinHandle<()>> {
 
     vec![tokio::spawn(async move {
         let client = match reqwest::Client::builder()
-            .user_agent(UA)
+            .user_agent(USER_AGENT)
             .timeout(Duration::from_secs(60))
             .build()
         {

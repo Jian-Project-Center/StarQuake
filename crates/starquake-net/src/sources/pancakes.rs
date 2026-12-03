@@ -64,11 +64,7 @@ pub fn spawn(tx: NetTx, cfg: PancakesSourceConfig) -> Vec<JoinHandle<()>> {
 
 async fn cold_start(tx: NetTx, base: String, cfg: PancakesSourceConfig) {
     let client = match reqwest::Client::builder()
-        .user_agent(concat!(
-            "StarQuake/",
-            env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Jian11323/StarQuake)"
-        ))
+        .user_agent(starquake_util::USER_AGENT)
         .timeout(Duration::from_secs(20))
         .build()
     {

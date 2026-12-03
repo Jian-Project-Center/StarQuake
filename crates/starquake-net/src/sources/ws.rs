@@ -4,10 +4,14 @@
 
 use futures_util::{SinkExt, StreamExt};
 use starquake_core::HealthStatus;
+use starquake_util::USER_AGENT;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tokio::time::{interval, sleep, MissedTickBehavior};
-use tokio_tungstenite::{connect_async, tungstenite::Message};
+use tokio_tungstenite::{
+    connect_async,
+    tungstenite::{client::IntoClientRequest, http::HeaderValue, Message},
+};
 use tracing::{info, warn};
 
 use crate::bus::{emit_health, NetEvent, NetTx};
@@ -118,7 +122,30 @@ where
         );
 
         let jian_api = url_is_jian_api(&url) || jian_cfg;
-        match connect_async(&url).await {
+        let request = match url.as_str().into_client_request() {
+            Ok(mut req) => {
+                req.headers_mut().insert(
+                    "User-Agent",
+                    HeaderValue::from_static(USER_AGENT),
+                );
+                req
+            }
+            Err(e) => {
+                warn!(
+                    source = opts.source,
+                    error = %e,
+                    "build websocket request failed"
+                );
+                if jian_api {
+                    crate::jian_endpoint::note_connect_result(false);
+                }
+                emit_health(&tx, opts.source, HealthStatus::Abnormal);
+                sleep(Duration::from_secs(backoff.max(5))).await;
+                backoff = (backoff * 2).min(opts.backoff_max_secs.max(60));
+                continue;
+            }
+        };
+        match connect_async(request).await {
             Ok((ws, _)) => {
                 if jian_api {
                     crate::jian_endpoint::note_connect_result(true);

@@ -1,0 +1,5 @@
+# M0 IPC
+[[permission]]
+identifier = "allow-app-ping"
+description = "Allow app_ping (文档 app.ping)"
+commands.allow = ["app_ping"]

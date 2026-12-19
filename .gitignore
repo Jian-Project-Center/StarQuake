@@ -78,8 +78,14 @@ media/sound/60s.mp3
 *.py[cod]
 
 
-# ===== 本地对话缺口对照 / 3.x 内部方案（不进公开仓库）=====
+# ===== 本地对话缺口对照（不进公开仓库）=====
 docs/缺口与待办.md
-beta-3.0.0/docs/换底层方案.md
-# 旧路径（若本机仍残留）
+# 旧双线方案正文曾本地忽略；现已废止。3.x 唯一方案见 docs/tauri-rewrite.md（应提交）
+# 旧路径残留（若仍存在可继续忽略）
 docs/3.0.0-Tauri换底层方案.md
+
+# ===== Node / Vue (3.0 desktop ui) =====
+node_modules/
+**/node_modules/
+apps/desktop/ui/dist/
+apps/desktop/src-tauri/gen/

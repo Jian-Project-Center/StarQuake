@@ -5,7 +5,7 @@
 <h1 align="center">StarQuake</h1>
 
 <p align="center">
-  纯 Rust 桌面端 · 多源预警 / 速报视监
+  桌面端 · 多源预警 / 速报视监
 </p>
 
 <p align="center">
@@ -26,7 +26,11 @@
 **StarQuake** 是一款面向桌面的地震预警与速报视监客户端。  
 聚合多源实时情报，在地图上展示震中、走时波圈与测站烈度，并提供本机倒计时与音效播报。
 
-> **版本线**：当前主线为 **2.x（egui）**。实验中的 **Beta 3.0.0（Tauri）** 单独放在 [`beta-3.0.0/`](beta-3.0.0/)，与 2.x 目录隔离，互不影响发版。
+> **版本线**：现行可运行代码仍为 **2.x（egui，已冻结功能）**。  
+> **3.0 唯一主线**：Rust + Tauri **完全推翻重写**——计划正文 [`docs/tauri-rewrite.md`](docs/tauri-rewrite.md)（架构 / IPC / 里程碑 / 迁移 / 纪律）。  
+> 旧「双版本 / `beta-3.0.0` 旁路」已停用，勿再按双线推进。
+
+> **3.0 工程入口**：[`apps/desktop/`](apps/desktop/)（Tauri 壳 + Vue UI）。本地命令见该目录 README。
 
 ---
 

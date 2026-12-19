@@ -1,6 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
+    "apps/desktop/src-tauri",
+    "crates/sq-util",
+    "crates/sq-config",
     "crates/starquake-util",
     "crates/starquake-core",
     "crates/starquake-travel",
@@ -24,6 +27,8 @@ authors = ["Jian11323"]
 repository = "https://github.com/Jian11323/StarQuake"
 
 [workspace.dependencies]
+sq-util = { path = "crates/sq-util" }
+sq-config = { path = "crates/sq-config" }
 starquake-util = { path = "crates/starquake-util" }
 starquake-core = { path = "crates/starquake-core" }
 starquake-travel = { path = "crates/starquake-travel" }

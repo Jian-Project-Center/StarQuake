@@ -1,0 +1,16 @@
+{
+  "name": "starquake-desktop",
+  "private": true,
+  "version": "3.0.0-beta.0",
+  "scripts": {
+    "dev": "pnpm --dir ui dev",
+    "build": "pnpm --dir ui build",
+    "typecheck": "pnpm --dir ui typecheck",
+    "tauri": "tauri",
+    "dev:app": "tauri dev",
+    "build:app": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

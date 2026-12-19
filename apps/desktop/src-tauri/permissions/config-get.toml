@@ -1,0 +1,5 @@
+# M0 IPC
+[[permission]]
+identifier = "allow-config-get"
+description = "Allow config_get (文档 config.get)"
+commands.allow = ["config_get"]

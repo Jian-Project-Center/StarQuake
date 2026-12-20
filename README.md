@@ -5,26 +5,37 @@
 <h1 align="center">StarQuake</h1>
 
 <p align="center">
-  纯 Rust 桌面端 · 多源预警 / 速报视监
+  <strong>已归档 · 不再开发</strong><br />
+  纯 Rust（egui）桌面端历史版本 · 多源预警 / 速报视监
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Status-Archived-lightgrey.svg" alt="Archived" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License" /></a>
   <img src="https://img.shields.io/badge/Rust-1.70%2B-orange.svg" alt="Rust" />
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6.svg" alt="Windows" />
   <img src="https://img.shields.io/badge/Release-Beta_2.6.1-informational.svg" alt="Beta 2.6.1" />
 </p>
 
+> [!CAUTION]
+> **本仓库已归档（Archived），Rust 桌面端不再继续开发与维护。**
+>
+> - 代码仅作**历史存档与对照参考**，不会再合并功能 / 修复类 PR。
+> - 请勿再开 Issue 期望跟进；上游 API、依赖或构建环境变化可能导致无法编译或运行。
+> - 若仍自行编译使用，风险自负；紧急情况下请以各国主管部门官方预警为准。
+
 <p align="center">
-  <img src="https://socialify.git.ci/Jian11323/StarQuake/image?description=1&amp;font=Inter&amp;language=1&amp;name=1&amp;owner=1&amp;pattern=Solid&amp;theme=Auto" alt="StarQuake" width="640" />
+  <img src="https://socialify.git.ci/Jian-Project-Center/StarQuake/image?description=1&amp;font=Inter&amp;language=1&amp;name=1&amp;owner=1&amp;pattern=Solid&amp;theme=Auto" alt="StarQuake" width="640" />
 </p>
 
 ---
 
 ## 简介
 
-**StarQuake** 是一款面向桌面的地震预警与速报视监客户端。  
+**StarQuake** 曾是一款面向桌面的地震预警与速报视监客户端（纯 Rust / egui）。  
 聚合多源实时情报，在地图上展示震中、走时波圈与测站烈度，并提供本机倒计时与音效播报。
+
+本仓库保留最后可用的 Beta 2.6.1 及相关资源，作为归档快照。
 
 ---
 
@@ -41,14 +52,14 @@
 > [!WARNING]
 > 本软件和文档由 AI 生成，内容仅供参考，请仔细甄别。
 >
-> 软件目前仍处于开发测试阶段，无法 100% 保证稳定性与可用性。
+> 本仓库已停止开发；归档代码无法保证在当前环境下仍可稳定编译或可用。
 
 > 这个软件历经几十次的推倒重来以及各种修改，才终于打磨出一个相对稳定的版本。真的很感谢 AI，没有它这个项目根本做不出来。这个软件算是我和 AI 一起折腾出来的成果。它远远谈不上完美，但至少整体框架是稳固的，代码逻辑是清晰的。
 >
-> 希望这个软件能在地震防灾上给大家带来一点点帮助。也欢迎各位大佬来测试、提意见、帮忙改进，多多指点。如果你觉得这个为爱发电的小工具还算实用，或是喜欢这个项目，**麻烦给仓库点一颗** ⭐ **Star** ⭐，对我来说就是很大的鼓励！
+> 希望这个软件曾在地震防灾上给大家带来一点点帮助。若你觉得这个为爱发电的小工具还算有过用处，或是喜欢这个项目，**麻烦给仓库点一颗** ⭐ **Star** ⭐，对我来说就是很大的鼓励！
 
 > [!NOTE]
-> 虽然这个软件在开发的过程中大量使用 AI 进行辅助，但我保证，AI 生成的每行代码都经过严格审查，请各位放心使用。
+> 虽然这个软件在开发的过程中大量使用 AI 进行辅助，但我保证，归档前 AI 生成的每行代码都经过审查。归档之后不再保证持续可用。
 
 ---
 
